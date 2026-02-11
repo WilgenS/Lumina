@@ -1,0 +1,50 @@
+<section class="section" style="min-height: 80vh; display: flex; align-items: center;">
+  <div class="container">
+    <div class="glass-card" style="max-width: 600px; margin: 0 auto; padding: var(--spacing-lg);">
+      <h2 class="text-center mb-md">Book Your Session</h2>
+      <p class="text-center mb-lg" style="color: var(--color-text-secondary);">Tell us about your special day.</p>
+
+      <%= form_with(model: @booking, local: true, class: "booking-form") do |form| %>
+        <% if @booking.errors.any? %>
+          <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 2rem;">
+            <p style="color: #f87171; font-weight: 600;">Please correct the following errors:</p>
+            <ul style="color: #fca5a5; margin-left: 1.5rem;">
+              <% @booking.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="form-group">
+          <%= form.label :name, class: "form-label" %>
+          <%= form.text_field :name, class: "form-control", placeholder: "Your Name" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :email, class: "form-label" %>
+          <%= form.email_field :email, class: "form-control", placeholder: "your@email.com" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :event_date, "Event Date", class: "form-label" %>
+          <%= form.date_field :event_date, class: "form-control" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :event_type, "Type of Session", class: "form-label" %>
+          <%= form.select :event_type, ["Wedding", "Portrait", "Event", "Other"], {}, class: "form-control" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :notes, "Additional Details", class: "form-label" %>
+          <%= form.text_area :notes, rows: 4, class: "form-control", placeholder: "Tell us more about your vision..." %>
+        </div>
+
+        <div class="text-center" style="margin-top: var(--spacing-md);">
+          <%= form.submit "Send Request", class: "btn btn-primary", style: "width: 100%;" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

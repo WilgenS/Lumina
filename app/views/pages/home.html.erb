@@ -1,0 +1,81 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-background">
+    <%= image_tag "hero_background.png", alt: "Wedding Reception" %>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">Capture Life's Most Beautiful Moments</h1>
+    <p class="hero-subtitle">Premium photography for weddings, events, and portraits.</p>
+    <%= link_to "Book Your Session", new_booking_path, class: "btn btn-primary" %>
+  </div>
+</section>
+
+<!-- Portfolio Section -->
+<section class="section">
+  <div class="container">
+    <h2 class="text-center mb-lg">Selected Works</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item glass-card">
+        <%= link_to new_booking_path(event_type: "Wedding") do %>
+          <%= image_tag "portfolio_wedding.png", alt: "Wedding Photography" %>
+        <% end %>
+        <div class="portfolio-overlay">
+          <h3>Weddings</h3>
+          <p>Timeless love stories.</p> 
+        </div>
+      </div>
+      <div class="portfolio-item glass-card">
+        <%= link_to new_booking_path(event_type: "Portrait") do %>
+          <%= image_tag "portfolio_portrait.png", alt: "Portrait Photography" %>
+        <% end %>
+        <div class="portfolio-overlay">
+          <h3>Portraits</h3>
+          <p>Capturing your essence.</p>
+        </div>
+      </div>
+      <div class="portfolio-item glass-card">
+        <%= link_to new_booking_path(event_type: "Event") do %>
+          <%= image_tag "portfolio_event.png", alt: "Event Photography" %>
+        <% end %>
+        <div class="portfolio-overlay">
+          <h3>Events</h3>
+          <p>Unforgettable celebrations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="section" style="background: var(--color-bg-secondary);">
+  <div class="container">
+    <h2 class="text-center mb-lg reveal-on-scroll">Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card glass-card reveal-on-scroll" style="transition-delay: 0.1s;">
+        <div class="service-icon">💍</div>
+        <h3>Wedding Photography</h3>
+        <p>Full-day coverage, engagement shoots, and premium albums to cherish forever.</p>
+      </div>
+      <div class="service-card glass-card reveal-on-scroll" style="transition-delay: 0.2s;">
+        <div class="service-icon">📸</div>
+        <h3>Portrait Sessions</h3>
+        <p>Professional headshots, family portraits, and creative editorial shoots.</p>
+      </div>
+      <div class="service-card glass-card reveal-on-scroll" style="transition-delay: 0.3s;">
+        <div class="service-icon">🎉</div>
+        <h3>Event Coverage</h3>
+        <p>Corporate events, parties, and celebrations captured with dynamic energy.</p>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top: var(--spacing-lg);">
+      <%= link_to "Start Your Journey", new_booking_path, class: "btn btn-outline" %>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="section" style="border-top: 1px solid var(--color-border); padding: var(--spacing-md) 0;">
+  <div class="container text-center">
+    <p style="color: var(--color-text-secondary);">&copy; <%= Time.current.year %> Services Photography. All rights reserved.</p>
+  </div>
+</footer>
